@@ -10,13 +10,11 @@
       Red Cat               Blue Cat
 ```
 
-# catfight
-
-## Why I built this
+## The Problem
 
 When you use an AI coding tool for a long session, its main goal is getting the feature working. Even if you told it to write secure code at the start, instruction drift kicks in and it starts taking shortcuts (`shell=True`, `eval()`, hardcoded test keys, wide-open permissions). Worse, if the coding agent reads a poisoned repo or tool output, its own safety instructions can be overridden completely.
 
-Asking the same model to review its own code has a built-in blind spot: it tends to agree with its own reasoning. I built `catfight` as an independent, 100% local second opinion that sits completely outside your coding agent's session and pits two different small local models against each other on your code changes.
+Asking the same model to review its own code has a built-in blind spot: it tends to agree with its own reasoning. `catfight` acts as an independent, 100% local second opinion that sits completely outside your coding agent's session and pits two different small local models against each other on your code changes.
 
 ## What it solves
 
