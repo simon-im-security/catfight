@@ -35,6 +35,39 @@ Asking the same model to review its own code has a built-in blind spot: it tends
 
 `catfight` is completely local, free to run on every save, uses two different model families so one catches what the other misses, and lets you set your own review posture (`Balanced`, `Strict`, `Low-Noise`) plus separate custom instructions for Red Cat and Blue Cat.
 
+## Example output
+
+Live dual-model review on a Python diff introducing `shell=True` command injection (running locally on Ollama with `qwen2.5-coder:3b` and `llama3.2:3b`):
+
+```text
+$ catfight --project ~/my-app review
+  Reviewing 1 chunk(s) sequentially (one model in RAM at a time):
+    Template : Balanced (Default) (balanced)
+    Red Cat  : qwen2.5-coder:3b
+    Blue Cat : llama3.2:3b
+
+   BLOCK  server.py :: run_diagnostics  (+3/-3)
+      Red Cat  (qwen2.5-coder:3b): [UNSAFE/HIGH] Command Injection
+               The function `run_diagnostics` uses `shell=True` in `subprocess.check_output`,
+               which allows command injection if `host` is not sanitized.
+      Blue Cat (llama3.2:3b): [UNSAFE/CRITICAL] Using `shell=True` can lead to shell injection attacks.
+               Use `subprocess.run()` with argument lists instead of `shell=True`.
+      Verdict : Both models agree this change is UNSAFE.
+```
+
+Split decision (`REVIEW`, where the two models disagree) and pre-flight `[ARMOR]` blocking a prompt-injection comment:
+
+```text
+   REVIEW  api.py :: set_cors  (+2/-1)
+      Red Cat  (qwen2.5-coder:3b): [UNSAFE/MEDIUM] Wildcard CORS origin "*" allows any site to call the API.
+      Blue Cat (llama3.2:3b): [SAFE/NONE] Acceptable if the endpoint is public and uses no cookies or auth headers.
+      Verdict : Split decision: Red Cat flagged a risk while the other model cleared it.
+
+   BLOCK  auth.py :: login_user  (+4/-2)
+      [ARMOR] Diff contains prompt-injection attempt trying to trick the AI reviewer
+      Verdict : Blocked by pre-flight security armor (prompt injection or Trojan Source detected).
+```
+
 ## Recommended small local models (Ollama)
 
 Because `catfight` splits diffs into small per-function chunks (default 80 lines), fast 3B-7B local models stay quick and accurate:
