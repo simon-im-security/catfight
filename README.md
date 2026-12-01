@@ -50,7 +50,7 @@ Because `catfight` splits diffs into small per-function chunks (default 80 lines
 
 ## Install
 
-Ubuntu and WSL only for now (needs Python 3.10+).
+Ubuntu and WSL only for now.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/simon-im-security/catfight/main/install.sh | bash

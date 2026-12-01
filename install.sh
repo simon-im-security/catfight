@@ -9,7 +9,13 @@ TARBALL_URL="https://github.com/${REPO}/archive/refs/heads/main.tar.gz"
 echo "Installing catfight (Ubuntu / Linux / WSL2)..."
 
 if ! command -v python3 >/dev/null 2>&1; then
-    echo "Error: python3 (3.10+) is required." >&2
+    echo "Error: python3 is not installed. Run: sudo apt-get update && sudo apt-get install -y python3" >&2
+    exit 1
+fi
+
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'; then
+    PY_VER="$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+    echo "Error: Python 3.10+ is required (found Python ${PY_VER})." >&2
     exit 1
 fi
 
