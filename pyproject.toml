@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catfight-ai"
+version = "0.1.0"
+description = "Local dual-LLM adversarial code security reviewer (Ollama, zero-git folder diffing, Red Cat vs Blue Cat consensus, SARIF)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+authors = [{ name = "Simon Im" }]
+keywords = ["ai-security", "code-review", "ollama", "local-llm", "appsec", "sarif", "devsecops"]
+dependencies = []
+
+[project.scripts]
+catfight = "catfight.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["catfight*"]
