@@ -48,11 +48,9 @@ Because `catfight` splits diffs into small per-function chunks (default 80 lines
 | `gemma3:4b` | ~3.3 GB | Clean JSON output, low noise |
 | `phi4-mini` | ~2.5 GB | Small logic and security checker |
 
-## Quickstart (Ubuntu Linux & WSL2)
+## Install
 
-Currently tested on **Ubuntu Linux and WSL2** (Python 3.10+, zero external dependencies).
-
-### One-line install (adds `catfight` to your `PATH`, no `sudo` needed)
+Ubuntu and WSL only for now (needs Python 3.10+).
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/simon-im-security/catfight/main/install.sh | bash
@@ -61,22 +59,16 @@ curl -fsSL https://raw.githubusercontent.com/simon-im-security/catfight/main/ins
 Then run:
 
 ```bash
-# Open the interactive menu (arrow keys + Esc to cancel/go back)
 catfight
-
-# Or run commands directly:
-catfight setup                                  # Installs Ollama (incl. zstd), starts it & pulls models
-catfight demo                                   # Safe offline demo (no Ollama needed)
-catfight --project /path/to/code snapshot       # Save a clean 'before' baseline
-catfight --project /path/to/code diff           # Preview changed chunks without running AI
-catfight --project /path/to/code review         # Run Red Cat vs Blue Cat once
-catfight --project /path/to/code watch          # Auto-watch (waits 5s for edits to settle, Esc to stop)
 ```
 
-## Tests
+Or run commands directly:
 
 ```bash
-python3 -m unittest discover -s tests -v
+catfight setup
+catfight demo
+catfight --project /path/to/code review
+catfight --project /path/to/code watch
 ```
 
 ## License
