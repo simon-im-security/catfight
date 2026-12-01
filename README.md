@@ -48,13 +48,19 @@ Because `catfight` splits diffs into small per-function chunks (default 80 lines
 | `gemma3:4b` | ~3.3 GB | Clean JSON output, low noise |
 | `phi4-mini` | ~2.5 GB | Small logic and security checker |
 
-## Quickstart
+## Quickstart (Ubuntu Linux & WSL2)
 
-Zero external dependencies (Python 3.10+):
+Currently tested on **Ubuntu Linux and WSL2** (Python 3.10+, zero external dependencies).
+
+### One-line install (adds `catfight` to your `PATH`, no `sudo` needed)
 
 ```bash
-pip install -e .
+curl -fsSL https://raw.githubusercontent.com/simon-im-security/catfight/main/install.sh | bash
+```
 
+Then run:
+
+```bash
 # Open the interactive menu (arrow keys + Esc to cancel/go back)
 catfight
 
